@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Legal Link | Affordable Legal Help for Every Zimbabwean</title>
+  <meta name="description" content="Legal Link connects Zimbabweans with affordable, fast legal services via mobile. Get AI guidance, verified lawyers, and resolve disputes easily.">
+  <meta name="theme-color" content="#0A2540">
+  <!-- Font & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FFFFFF;
+      color: #1E2A3A;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    /* Color scheme */
+    :root {
+      --primary: #0A2540;    /* deep blue */
+      --secondary: #C9A03D;  /* gold */
+      --accent: #F9F6EE;
+      --white: #FFFFFF;
+      --gray-light: #F4F6F9;
+      --gray: #5A6874;
+      --shadow: 0 20px 35px -12px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.02);
+    }
+
+    /* container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* buttons */
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .btn-primary:hover {
+      background: #123e5e;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 20px -12px rgba(10,37,64,0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      padding: 10px 26px;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: #1E2A3A;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover {
+      background: #b58f2e;
+      transform: translateY(-1px);
+    }
+
+    /* navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), #2C5A7A);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      color: var(--secondary);
+      background: none;
+      -webkit-background-clip: unset;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--primary);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--secondary); }
+
+    /* hero */
+    .hero {
+      padding: 56px 0 80px;
+      background: linear-gradient(145deg, #F9FDFF 0%, #EFF3F8 100%);
+    }
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .hero-content { flex: 1; }
+    .hero-content h1 {
+      font-size: 3.4rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--primary);
+      margin-bottom: 24px;
+    }
+    .hero-buttons { display: flex; gap: 16px; margin-top: 32px; flex-wrap: wrap; }
+
+    /* sections */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 48px;
+      color: var(--primary);
+    }
+    .badge {
+      background: var(--secondary);
+      color: #0A2540;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+
+    /* cards */
+    .grid-3, .grid-4, .services-grid, .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+    .card {
+      background: white;
+      padding: 28px 24px;
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      transition: all 0.25s;
+      border: 1px solid #EEE;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 30px 40px -20px rgba(0,0,0,0.12); }
+    .card-icon { font-size: 2.6rem; color: var(--secondary); margin-bottom: 20px; }
+    .step-number {
+      background: var(--primary);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    /* pricing */
+    .pricing-card {
+      background: white;
+      border-radius: 32px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+      text-align: center;
+    }
+    .price { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 20px 0; }
+    .price small { font-size: 1rem; font-weight: 400; }
+
+    /* testimonials */
+    .testimonial-card {
+      background: var(--gray-light);
+      padding: 32px;
+      border-radius: 28px;
+    }
+    .fa-star { color: var(--secondary); }
+
+    /* contact + faq */
+    .contact-faq-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+    .form-group { margin-bottom: 20px; }
+    input, textarea, select {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 20px;
+      border: 1px solid #ddd;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    .faq-item { margin-bottom: 24px; border-bottom: 1px solid #e2e8f0; padding-bottom: 16px; cursor: pointer; }
+    .faq-question { font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+
+    /* dashboard UI */
+    .dashboard-preview {
+      background: #F0F4F9;
+      border-radius: 32px;
+      margin-top: 40px;
+      padding: 28px;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+    }
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .stat-cards {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .stat {
+      background: white;
+      border-radius: 24px;
+      padding: 18px 24px;
+      flex: 1;
+    }
+
+    /* footer */
+    footer {
+      background: var(--primary);
+      color: #cfdfed;
+      padding: 56px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-col h4 { color: white; margin-bottom: 20px; font-weight: 600; }
+    .footer-col a { color: #cfdfed; text-decoration: none; display: block; margin-bottom: 12px; transition: 0.2s; }
+    .footer-col a:hover { color: var(--secondary); }
+    .social i { font-size: 1.6rem; margin-right: 16px; }
+
+    /* chat/ whatsapp floating */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #25D366;
+      color: white;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+      cursor: pointer;
+      z-index: 99;
+    }
+    @media (max-width: 768px) {
+      .hero-content h1 { font-size: 2.2rem; }
+      .nav-links { gap: 20px; font-size: 0.9rem; }
+      .contact-faq-wrapper { grid-template-columns: 1fr; }
+      section { padding: 56px 0; }
+    }
+    .mobile-menu { display: none; }
+  </style>
+</head>
+<body>
+
+<!-- WhatsApp floating integration -->
+<div class="whatsapp-float" onclick="alert('Chat with Legal Link on WhatsApp: +263 71 209 9592')">
+  <i class="fab fa-whatsapp"></i>
+</div>
+
+<header class="container" style="padding-top: 8px;">
+  <nav>
+    <div class="logo"><span>Legal</span> Link <span style="font-size: 0.9rem;">🇿🇼</span></div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#dashboard-link" id="showDashboardBtn" style="background: var(--secondary); padding: 8px 16px; border-radius: 40px; color: #0A2540;">Dashboard</a>
+      <a href="#" style="border:1px solid var(--primary); border-radius: 40px; padding: 8px 18px;">Login</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="badge">🇿🇼 Zimbabwe's Trusted LegalTech</div>
+        <h1>Affordable Legal Help for Every Zimbabwean</h1>
+        <p style="font-size: 1.2rem; color: #2C3E50;">Get instant legal guidance, connect with verified lawyers, and solve legal issues faster from anywhere.</p>
+        <div class="hero-buttons">
+          <button class="btn-primary" onclick="alert('Start your journey – create free account')"><i class="fas fa-gavel"></i> Get Started</button>
+          <button class="btn-outline" onclick="alert('Connect with a lawyer now: +263 71 234 5678')"><i class="fas fa-comment"></i> Speak to a Lawyer</button>
+        </div>
+      </div>
+      <div style="flex:0.8; text-align:center;">
+        <i class="fas fa-scale-balanced" style="font-size: 11rem; color: var(--secondary); opacity: 0.3;"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Legal Link -->
+  <section id="about">
+    <div class="container">
+      <div class="section-title">About Legal Link</div>
+      <div style="max-width: 800px; margin: 0 auto; text-align: center; font-size: 1.1rem;">
+        <p>Legal Link bridges the justice gap in Zimbabwe by making professional legal support accessible via mobile. We connect everyday citizens to verified legal professionals, AI-assisted document understanding, and transparent pricing — all within a few taps. No more long queues or hidden fees.</p>
+        <p style="margin-top: 20px;">✔ Trusted by 5,000+ Zimbabweans  ✔ 24/7 chatbot guidance  ✔ Lawyer vetting by Law Society of Zimbabwe.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problems We Solve -->
+  <section style="background: var(--gray-light);">
+    <div class="container">
+      <div class="section-title">Legal Barriers? We fix them.</div>
+      <div class="grid-3">
+        <div class="card"><i class="fas fa-coins card-icon"></i><h3>Expensive legal fees</h3><p>Flat-rate consultations from $5 and monthly plans under $10.</p></div>
+        <div class="card"><i class="fas fa-hourglass-half card-icon"></i><h3>Long waiting periods</h3><p>Response in minutes, not months. AI pre-screen & rapid matching.</p></div>
+        <div class="card"><i class="fas fa-map-marker-alt card-icon"></i><h3> Limited access to professionals</h3><p>Remote consultations via chat, voice, or video. Nationwide reach.</p></div>
+        <div class="card"><i class="fas fa-file-alt card-icon"></i><h3> Complex legal processes</h3><p>Plain language guidance + automated document templates.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section>
+    <div class="container">
+      <div class="section-title">Simple Steps to Justice</div>
+      <div class="grid-4">
+        <div class="card"><div class="step-number">1</div><i class="fas fa-mobile-alt card-icon" style="font-size:1.8rem;"></i><h3>Select legal issue</h3><p>Choose from family, labour, tenant, etc.</p></div>
+        <div class="card"><div class="step-number">2</div><i class="fas fa-robot card-icon"></i><h3>AI legal guidance</h3><p>Instant insights & document checklist.</p></div>
+        <div class="card"><div class="step-number">3</div><i class="fas fa-handshake card-icon"></i><h3>Connect with lawyers</h3><p>Chat or book a session with vetted pros.</p></div>
+        <div class="card"><div class="step-number">4</div><i class="fas fa-check-circle card-icon"></i><h3>Resolve issue</h3><p>Settlement, court prep, or mediation.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legal Services -->
+  <section id="services" style="background: var(--gray-light);">
+    <div class="container">
+      <div class="section-title">Legal Services We Cover</div>
+      <div class="services-grid">
+        <div class="card"><i class="fas fa-heart card-icon"></i><h3>Family law</h3><p>Divorce, child custody, maintenance.</p></div>
+        <div class="card"><i class="fas fa-briefcase card-icon"></i><h3>Labour disputes</h3><p>Unfair dismissal, workplace harassment.</p></div>
+        <div class="card"><i class="fas fa-home card-icon"></i><h3>Tenant disputes</h3><p>Evictions, deposit recovery, lease issues.</p></div>
+        <div class="card"><i class="fas fa-chart-line card-icon"></i><h3>Small claims</h3><p>Debt recovery, consumer protection.</p></div>
+        <div class="card"><i class="fas fa-gavel card-icon"></i><h3>Criminal law</h3><p>Bail guidance, legal representation.</p></div>
+        <div class="card"><i class="fas fa-chart-pie card-icon"></i><h3>Business law</h3><p>Contracts, registration, compliance.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-title">Transparent Pricing</div>
+      <div class="pricing-grid">
+        <div class="pricing-card"><h3>Free Plan</h3><div class="price">$0 <small>/month</small></div><p>✔ Basic AI legal chatbot<br>✔ Document templates library<br>✔ Community forum access<br>✖ Unlimited lawyer chat</p><button class="btn-outline" style="margin-top:24px;">Get Started Free</button></div>
+        <div class="pricing-card" style="border: 2px solid var(--secondary);"><h3>Premium <span style="background:var(--secondary); padding:2px 10px; border-radius:20px;">Popular</span></h3><div class="price">$10 <small>/month</small></div><p>✔ Unlimited AI guidance<br>✔ Direct chat with lawyers<br>✔ Document drafting & review<br>✔ 1 free consultation/month<br>✔ Priority support</p><button class="btn-primary">Start Premium</button></div>
+        <div class="pricing-card"><h3>Enterprise / Partnership</h3><div class="price">Custom</div><p>✔ Legal compliance for companies<br>✔ Dedicated account manager<br>✔ Bulk consultations & labor support<br>✔ API integration for legal forms</p><button class="btn-outline">Contact us</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section style="background: #FDF8EF;">
+    <div class="container">
+      <div class="section-title">Trusted by Zimbabweans</div>
+      <div class="grid-3">
+        <div class="testimonial-card"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p style="margin:15px 0;">“Legal Link helped me solve a labour dispute in 3 days instead of 6 months. The lawyer was prompt and affordable.”</p><h4>— M. Gava, Zvishavane</h4></div>
+        <div class="testimonial-card"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p style="margin:15px 0;">“Legal Link helped me solve a labour dispute in 3 days instead of 6 months. The lawyer was prompt and affordable.”</p><h4>— A. Chepiri, Zvishavane</h4></div>
+        <div class="testimonial-card"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p style="margin:15px 0;">“Legal Link helped me solve a labour dispute in 3 days instead of 6 months. The lawyer was prompt and affordable.”</p><h4>— J. Jaboon, Zvishavane</h4></div>
+        <div class="testimonial-card"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p>“As a tenant, I got my deposit back using their demand letter template. The AI chat explained everything.”</p><h4>— L. Ndoro, Bulawayo</h4></div>
+        <div class="testimonial-card"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p>“As a tenant, I got my deposit back using their demand letter template. The AI chat explained everything.”</p><h4>— E. Muchawaya, Bulawayo</h4></div>
+        <div class="testimonial-card"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p>“As a tenant, I got my deposit back using their demand letter template. The AI chat explained everything.”</p><h4>— T. Mandizvo, Bulawayo</h4></div>
+        <div class="testimonial-card"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><p>“Dashboard is super easy, and I love the WhatsApp support. Legal help finally feels accessible.”</p><h4>— T. Makumbe, Mutare</h4></div>
+        <div class="testimonial-card"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><p>“Dashboard is super easy, and I love the WhatsApp support. Legal help finally feels accessible.”</p><h4>— Z. Mapururi , Mutare</h4></div>
+        <div class="testimonial-card"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><p>“Dashboard is super easy, and I love the WhatsApp support. Legal help finally feels accessible.”</p><h4>— M. Shunj , Mutare</h4></div>
+        <div class="testimonial-card"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><p>“Dashboard is super easy, and I love the WhatsApp support. Legal help finally feels accessible.”</p><h4>— N. Magama</h4></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact + FAQ Section -->
+  <section id="contact">
+    <div class="container contact-faq-wrapper">
+      <div>
+        <h2 style="font-size: 1.8rem; margin-bottom: 24px;">Get in touch</h2>
+        <form id="contactForm">
+          <div class="form-group"><input type="text" placeholder="Full name" required></div>
+          <div class="form-group"><input type="email" placeholder="Email address" required></div>
+          <div class="form-group"><textarea rows="3" placeholder="Your legal question..."></textarea></div>
+          <button class="btn-primary" type="submit">Send Message <i class="fas fa-arrow-right"></i></button>
+          <p style="margin-top: 12px; font-size:0.8rem;">Or WhatsApp <strong>+263 71 209 9592</strong></p>
+        </form>
+      </div>
+      <div>
+        <h2 style="font-size: 1.8rem; margin-bottom: 24px;">FAQ</h2>
+        <div class="faq-item"><div class="faq-question">Is Legal Link registered in Zimbabwe? <i class="fas fa-chevron-down"></i></div><div style="margin-top: 8px; display:none;" class="faq-answer">Yes, Legal Link works with lawyers accredited by the Law Society of Zimbabwe.</div></div>
+        <div class="faq-item"><div class="faq-question">How do I book a lawyer? <i class="fas fa-chevron-down"></i></div><div style="margin-top: 8px; display:none;" class="faq-answer">After signup, use the dashboard → "Book Consultation". Choose your issue and available time.</div></div>
+        <div class="faq-item"><div class="faq-question">What payment methods are accepted? <i class="fas fa-chevron-down"></i></div><div style="margin-top: 8px; display:none;" class="faq-answer">EcoCash, InnBucks, credit/debit cards, and bank transfers.</div></div>
+        <div class="faq-item"><div class="faq-question">Can I access Legal Link without internet? <i class="fas fa-chevron-down"></i></div><div style="margin-top: 8px; display:none;" class="faq-answer">Our USSD code *277# and WhatsApp chatbot work on basic phones.</div></div>
+        <script>
+          document.querySelectorAll('.faq-item').forEach(item => {
+            const q = item.querySelector('.faq-question');
+            q.addEventListener('click', () => {
+              const answer = item.querySelector('.faq-answer');
+              answer.style.display = answer.style.display === 'none' ? 'block' : 'none';
+            });
+          });
+        </script>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard UI Preview + Lawyer booking & chat system demo -->
+  <div class="container" id="dashboard-link" style="scroll-margin-top: 80px;">
+    <div class="dashboard-preview">
+      <div class="dashboard-header">
+        <h2 style="color: var(--primary);"><i class="fas fa-tachometer-alt"></i> User Dashboard (demo)</h2>
+        <div><button class="btn-secondary" style="padding:8px 18px;" onclick="alert('Secure login/logout simulation')"><i class="fas fa-lock"></i> Secure Login</button> <span style="margin-left: 8px;">👋 Welcome, Tatenda</span></div>
+      </div>
+      <div class="stat-cards">
+        <div class="stat"><i class="fas fa-file-signature"></i> <strong>Active Cases</strong><br>2 pending</div>
+        <div class="stat"><i class="fas fa-calendar-check"></i> <strong>Next Appointment</strong><br>Labour dispute: Feb 18</div>
+        <div class="stat"><i class="fas fa-comment-dots"></i> <strong>Unread messages</strong><br>3 new</div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 24px;">
+        <div style="flex: 1; background: white; border-radius: 24px; padding: 20px;">
+          <h3><i class="fas fa-calendar-plus"></i> Lawyer Booking System</h3>
+          <select style="margin: 16px 0;">
+            <option>Family Law - Adv. Moyo ($15/session)</option>
+            <option>Labour Law - Adv. Ndlovu ($20/session)</option>
+            <option>Tenant Dispute - Adv. Zhou ($12/session)</option>
+          </select>
+          <button class="btn-primary" onclick="alert('Booking request sent! We will confirm via SMS/WhatsApp.')">Book Consultation</button>
+        </div>
+        <div style="flex: 1; background: white; border-radius: 24px; padding: 20px;">
+          <h3><i class="fas fa-headset"></i> Live Chat Support</h3>
+          <div style="background: #f1f5f9; border-radius: 20px; padding: 12px; height: 120px; overflow-y: auto; margin: 12px 0;">
+            <p><strong>Legal Assistant:</strong> Hello! How can I help you today?</p>
+            <p><strong>You:</strong> I need help with a tenant eviction notice.</p>
+          </div>
+          <div style="display: flex; gap: 8px;"><input type="text" placeholder="Type your message..." style="flex: 1;"><button class="btn-outline" style="padding:8px 16px;">Send</button></div>
+          <p style="margin-top: 12px;"><i class="fab fa-whatsapp"></i> <strong>WhatsApp integration:</strong> <a href="#" onclick="alert('Chat via WhatsApp: bit.ly/legallinkzw')">+263 71 234 5678</a></p>
+        </div>
+      </div>
+      <div style="margin-top: 24px; display: flex; justify-content: flex-end;">
+        <button class="btn-secondary" onclick="alert('View full dashboard with case documents and invoices.')"><i class="fas fa-arrow-right"></i> Go to full dashboard</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-col"><h4>Legal Link</h4><p>Affordable justice for all Zimbabweans. Head office: Harare, Zimbabwe.</p></div>
+    <div class="footer-col"><h4>Legal</h4><a href="#">Terms of Service</a><a href="#">Privacy Policy</a><a href="#">Cookie Policy</a><a href="#">Complaints</a></div>
+    <div class="footer-col"><h4>Contact</h4><a href="tel:+263242123456"><i class="fas fa-phone-alt"></i> +263 242 123 456</a><a href="mailto:hello@legallink.zw"><i class="fas fa-envelope"></i> hello@legallink.zw</a><a href="#"><i class="fab fa-whatsapp"></i> WhatsApp Support</a></div>
+    <div class="footer-col"><h4>Follow us</h4><div class="social"><i class="fab fa-facebook"></i> <i class="fab fa-twitter"></i> <i class="fab fa-linkedin"></i> <i class="fab fa-instagram"></i></div></div>
+  </div>
+  <div class="container" style="text-align: center; border-top: 1px solid #2a4b6e; padding-top: 24px;">© 2025 Legal Link — bridging justice gaps in Zimbabwe. 🇿🇼</div>
+</footer>
+
+<script>
+  // simple contact alert
+  document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Thank you! A Legal Link advisor will reach out within 24 hours.');
+    e.target.reset();
+  });
+  // smooth scroll and dashboard highlight
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+  // show dashboard highlight on click
+  document.getElementById('showDashboardBtn')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('dashboard-link').scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+
+<!-- Fast loading & seo optimized meta -->
+</body>
+</html>
